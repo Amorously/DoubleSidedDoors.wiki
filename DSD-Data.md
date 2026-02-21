@@ -6,7 +6,7 @@ PersistentID for the LevelLayout of the main layer. One file per level.
 - Type: uint
 
 **Doors**
-Array of customizations for doors. Each door should have its own sinbgle block in the array.
+Array of customizations for doors. Each door should have its own single block in the array.
 - Type: DSDCustomization[]
 
 **DimensionIndex**
