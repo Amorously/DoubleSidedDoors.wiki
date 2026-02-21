@@ -1,5 +1,5 @@
-# DSD Data
-Security doors share the same global index as the zone that they lead into. (The global index is the DimensionIndex, Layer, and LocalIndex as a tuple or "coordinate".) DSD only supports regular security doors. It does not support weakdoors, apex doors, normal.round bulkhead doors, main/flat bulkhead doors, or other types of modded doors; and there are currently no plans to.
+# Data
+Security doors share the same global index as the zone that they lead into. (The global index is the DimensionIndex, Layer, and LocalIndex as a tuple or "coordinate".) DSD only supports regular security doors. It does not support weakdoors, apex doors, normal/round bulkhead doors, main/flat bulkhead doors, or other types of modded doors; and there are currently no plans to.
 
 **MainLevelLayout**
 PersistentID for the LevelLayout of the main layer. One file per level.
@@ -12,19 +12,16 @@ Array of customizations for doors. Each door should have its own sinbgle block i
 **DimensionIndex**
 Part of the global index... the dimension of the security door. 
 - Type: eDimensionIndex (enum)
-- Default: 0
 
 **Layer** 
 Part of the global index... the layer of the security door.
 - Type: LG_LayerType (enum)
-- Default: 0
 
 **LocalIndex** 
 Part of the global index... the zone of the security door.
 - Type: eLocalZoneIndex (enum)
-- Default: 0
 
-### Mode
+## Mode
 **Type**
 How DSD modifies or rotates the door. For flipped doors, a (currently inoperable) rear door handle will be created on the other side.
 - Type: DSDType  (enum)
@@ -36,18 +33,18 @@ How DSD modifies or rotates the door. For flipped doors, a (currently inoperable
   - DoubleSided: Not yet implemented.
   - FlippedDoubleSided: Not yet implemented.
 
-### Level Fail
+## Level Fail
 **BindToPlayer**
 If the door has not opened, then instantly fail the level if players in the selected slots go down. Bots are included. This is intended for layouts where players are split up across the map. For example, if two players on one side of the map go down, then we should fail the level because no one would be able to revive them and we'd be softlocked.\
 This field is a list of lists of ints. The level fail condition is evaluated as:
 1. The door has not been opened.
 2. *All* players in *any* nested list are downed.
 
-So if you wanted the level to fail when players 0 and 1 are down: `[ [0, 1] ]`.
+So if you wanted the level to fail when players 0 and 1 are down: `[ [0, 1] ]`
 - Type: `HashSet<HashSet<int>>`
 - Default: (empty/none)
 
-### Text Overrides
+## Text Overrides
 **FrontHandleText** 
 Override the interaction text for the front door handle. If there are no FrontHandleTextActiveOverrides, then this will apply for *all* possible door states. This field accepts both strings, a TextDB id, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string GUIDs. Note that Hirnu's (deprecated) fork of PartialData is not supported.
 - Type: LocaleText
@@ -76,11 +73,11 @@ A list of which door states FrontHandleText can override text on. Not all of the
   - Opening
 
 **RearHandleText**
-Text for the (currently inoperable) rear door handle.
+Text for the (currently inoperable) rear door handle. This field accepts both strings, a TextDB id, and [PartialData](https://thunderstore.io/c/gtfo/p/Flowaria/MTFO_Extension_PartialData/) string GUIDs. Note that Hirnu's (deprecated) fork of PartialData is not supported.
 - Type: LocaleText
-- Default: "<color=red>BI-DIRECTIONAL ACCESS DISABLED</color>"
+- Default: `"<color=red>BI-DIRECTIONAL ACCESS DISABLED</color>"`
 
-### Trigger Override
+## Trigger Override
 Link the activation of chained puzzles or opening doors between two security doors.\
 Note: *do not* cyclically link doors, and do not link more than one door to one another! This may CTD (crash to desktop). I'm too lazy to fix this but there are other valid alternatives to this in AWO and ARA. 
 
@@ -104,7 +101,7 @@ Determines which door is the "linked" door. By default it's "None" (disabled). F
   - Target: The linked door is the target door. Uses the linked door's chained puzzle.
   - Both: Use both door's chained puzzle.
 
-### Graphic Override
+## Graphic Override
 **GraphicStateOverride**
 Override the (front) door handle's display graphic. Not all of these states are applicable for security doors.
 - Type: eDoorStatus[]
