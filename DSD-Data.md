@@ -91,8 +91,8 @@ Open the open the target door when the linked door is opened.
 
 **LinkTriggerTo**
 Determines which door is the "linked" door. By default it's "None" (disabled). For the other types, triggering one door will trigger the other door.\
-"Source" and "Target" are intended for when [ECPC](https://thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/) concurrent scans are used. Either door may be used to trigger the linked door, but only the linked door's chained puzzle will be what is actually activated. The opposite door will become uninteractible until the chained puzzles is completed. This requires both doors to have chained puzzles even though one of them is not technically used. DSD will try to add a basic chained puzzle if the opposite door does not have one.\
-"Both" is intended for when both doors have their own chained puzzles (see Quixotic C4 for an example). The doors are individually interactible once their corresponding chained puzzle is completed, similar to vanilla.
+"Source" and "Target" are intended for when [ECPC](https://thunderstore.io/c/gtfo/p/Inas07/ExtraChainedPuzzleCustomization/) concurrent scans are used (see [Divide A1](https://thunderstore.io/c/gtfo/p/JarheadHME/Divide/) for an example). Either door may be used to trigger the linked door, but only the linked door's chained puzzle will be what is actually activated. The opposite door will become uninteractible until the chained puzzles is completed. This requires both doors to have chained puzzles even though one of them is not technically used. DSD will try to add a basic chained puzzle if the opposite door does not have one.\
+"Both" is intended for when both doors have their own chained puzzles (see [Quixotic C4](https://thunderstore.io/c/gtfo/p/Amorously/Quixotic/) for an example). The doors are individually interactible once their corresponding chained puzzle is completed, similar to vanilla.
 - Type: LinkedTriggerType (enum)
 - Default: "None"
 - Accepted Values:
