@@ -12,6 +12,11 @@ I also strongly recommend changing the language mode of VSCode to "JSON With Com
 
 ## Custom Files
 MTFO should create a folder called "Custom" in the same directory where you store your datablocks. If for some reason you do not see this folder, then create one named "Custom". Launch the game once with DSD installed. Afterwards, a subfolder in the Custom folder called "DoubleSidedDoors" will auto-generate along with the following template file:
+
+
+<details>
+  <summary><b>(Expand)</b></summary>
+
 ```jsonc
 {
   "MainLevelLayout": 0,
@@ -37,17 +42,21 @@ MTFO should create a folder called "Custom" in the same directory where you stor
   ]
 }
 ```
+
+</details>
+<br>
 LiveEdit and creating a new template file are enabled by default in the BepInEx config file.
 
 ## Fields
+Security doors share the same global index as the zone that they lead into. (The global index is the DimensionIndex, Layer, and LocalIndex as a tuple or "coordinate".) DSD only supports regular security doors. It does not support weakdoors, apex doors, normal.round bulkhead doors, main/flat bulkhead doors, or other types of modded doors; and there are currently no plans to.
+
 **MainLevelLayout**
 PersistentID for the LevelLayout of the main layer. One file per level.
 - Type: uint
 
-<details>
-  <summary><b>Doors (expand)</b></summary>
-
-Security doors share the same global index as the zone that they lead into. (The global index is the DimensionIndex, Layer, and LocalIndex as a tuple or "coordinate".) DSD only supports normal security doors. It does not support weakdoors, apex doors, bulkhead doors, main bulkhead doors, or other types of modded doors; and there are currently no plans to.
+**Doors**
+Array of customizations for doors. Each door should have its own sinbgle block in the array.
+- Type: DSDCustomization[]
 
 **DimensionIndex**
 Part of the global index... the dimension of the security door. 
@@ -120,7 +129,7 @@ Text for the (currently inoperable) rear door handle.
 - Type: LocaleText
 - Default: "<color=red>BI-DIRECTIONAL ACCESS DISABLED</color>"
 
-### TriggerOverride
+### Trigger Override
 Link the activation of chained puzzles or opening doors between two security doors.\
 Note: *do not* cyclically link doors, and do not link more than one door to one another! This may CTD (crash to desktop). I'm too lazy to fix this but there are other valid alternatives to this in AWO and ARA. 
 
