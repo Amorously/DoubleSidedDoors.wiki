@@ -39,6 +39,7 @@ MTFO should create a folder called "Custom" in the same directory where you stor
 ```
 LiveEdit and creating a new template file are enabled by default in the BepInEx config file.
 
+## Fields
 **MainLevelLayout**
 PersistentID for the LevelLayout of the main layer. One file per level.
 - Type: uint
