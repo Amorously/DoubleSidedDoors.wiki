@@ -127,7 +127,7 @@ Determines which door is the "linked" door. By default it's "None" (disabled). F
 - Default: "None"
 - Accepted Values:
   - None: Default. Indicates that there is no TriggerOverride or linked door. Does nothing.
-  - Source: The linked door is this door. Usea this door's chained puzzle.
+  - Source: The linked door is this door. Uses this door's chained puzzle.
   - Target: The linked door is the target door. Uses the linked door's chained puzzle.
   - Both: Use both door's chained puzzle.
 
